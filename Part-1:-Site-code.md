@@ -1023,7 +1023,7 @@ the menu module to create menu items.
 
 #### The services provider file: administrator/components/com\_mywalks/services/provider.php
 
-Pay special notice to the lines starting $container->registerServiceProvider as this iw where
+Pay special notice to the lines starting $container->registerServiceProvider as this is where
 your code gets registered in a container for use later.
 
 ```php
