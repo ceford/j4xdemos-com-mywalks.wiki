@@ -304,7 +304,7 @@ site\_root/libraries/src/HTML/HTMLHelper.php.
 
 #### The walks list view - tmpl/mywalks/default.php
 
-```
+```php
 <?php
 /**
  * @package     Mywalks.Site
@@ -350,7 +350,7 @@ default\_items.php file in the same directory in which it was called.
 Notice the creation of a slug by converting the title to lower case
 alpha-numeric only with spaces replaced by minus signs.
 
-```
+```php
 <?php
 /**
  * @package     Mywalks.Site
@@ -434,7 +434,7 @@ in the $this object.
 
 #### The HtmlView.php file for the single walk view
 
-```
+```php
 <?php
 /**
  * @package     Mywalks.Site
@@ -514,7 +514,7 @@ article HtmlView for for an example.
 
 #### The HtmlView file for the list of walks
 
-```
+```php
 <?php
 /**
  * @package     Mywalks.Site
@@ -623,337 +623,336 @@ tutorial.
 
 #### Model file: MywalkModel
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    namespace Joomla\Component\Mywalks\Site\Model;
-    
-    defined('_JEXEC') or die;
-    
-    use Joomla\CMS\Factory;
-    use Joomla\CMS\Language\Text;
-    use Joomla\CMS\MVC\Model\ItemModel;
-    
-    /**
-     * Mywalk Component Mywalk Model
-     *
-     * @since  1.5
-     */
-    class MywalkModel extends ItemModel
-    {
-        /**
-         * Model context string.
-         *
-         * @var        string
-         */
-        protected $_context = 'com_mywalks.mywalk';
-    
-        /**
-         * Method to auto-populate the model state.
-         *
-         * Note. Calling getState in this method will result in recursion.
-         *
-         * @since   1.6
-         *
-         * @return void
-         */
-        protected function populateState()
-        {
-            $app = Factory::getApplication();
-    
-            // Load state from the request.
-            $pk = $app-&gt;input-&gt;getInt('id');
-            $this-&gt;setState('mywalk.id', $pk);
-    
-            $offset = $app-&gt;input-&gt;getUInt('limitstart');
-            $this-&gt;setState('list.offset', $offset);
-    
-            // Load the parameters.
-            $params = $app-&gt;getParams();
-            $this-&gt;setState('params', $params);
-        }
-    
-        /**
-         * Method to get walk data.
-         *
-         * @param   integer  $pk  The id of the walk.
-         *
-         * @return  object|boolean  Menu item data object on success, boolean false
-         */
-        public function getItem($pk = null)
-        {
-            $pk = (!empty($pk)) ? $pk : (int) $this-&gt;getState('mywalk.id');
-    
-                try
-                {
-                    $db = $this-&gt;getDbo();
-                    $query = $db-&gt;getQuery(true)
-                        -&gt;select(
-                            $this-&gt;getState(
-                                'item.select', 'a.*'
-                            )
-                        );
-                    $query-&gt;from('#__mywalks AS a')
-                        -&gt;where('a.id = ' . (int) $pk);
-    
-                    $db-&gt;setQuery($query);
-    
-                    $data = $db-&gt;loadObject();
-    
-                    if (empty($data))
-                    {
-                        throw new \Exception(Text::_('COM_MYWALKS_ERROR_WALK_NOT_FOUND'), 404);
-                    }
-                }
-                catch (\Exception $e)
-                {
-                    if ($e-&gt;getCode() == 404)
-                    {
-                        // Need to go through the error handler to allow Redirect to work.
-                        throw new \Exception($e-&gt;getMessage(), 404);
-                    }
-                    else
-                    {
-                        $this-&gt;setError($e);
-                        $this-&gt;_item[$pk] = false;
-                    }
-                }
-    
-            return $data;
-        }
-        /**
-         * Method to get walk visit data.
-         *
-         * @param   integer  $pk  The id of the walk.
-         *
-         * @return  object|boolean  Menu item data object on success, boolean false
-         */
-        public function getReports($pk = null)
-        {
-            $pk = (!empty($pk)) ? $pk : (int) $this-&gt;getState('mywalk.id');
-    
-            try
-            {
-                $db = $this-&gt;getDbo();
-                $query = $db-&gt;getQuery(true)
-                -&gt;select('b.*');
-                $query-&gt;from('#__mywalk_dates AS b')
-                -&gt;where('b.walk_id = ' . (int) $pk);
-                $query-&gt;order('`date` DESC');
-    
-                $db-&gt;setQuery($query);
-    
-                $data = $db-&gt;loadObjectList();
-    
-                // It is OK to have a walk without visit data - handle it the view.
-            }
-            catch (\Exception $e)
-            {
-                if ($e-&gt;getCode() == 404)
-                {
-                    // Need to go through the error handler to allow Redirect to work.
-                    throw new \Exception($e-&gt;getMessage(), 404);
-                }
-                else
-                {
-                    $this-&gt;setError($e);
-                    $this-&gt;_item[$pk] = false;
-                }
-            }
-    
-            return $data;
-        }
-    }
-</pre>
+```php
+<?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+namespace J4xdemos\Component\Mywalks\Site\Model;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\Model\ItemModel;
+
+/**
+ * Mywalk Component Mywalk Model
+ *
+ * @since  1.5
+ */
+class MywalkModel extends ItemModel
+{
+	/**
+	 * Model context string.
+	 *
+	 * @var        string
+	 */
+	protected $_context = 'com_mywalks.mywalk';
+
+	/**
+	 * Method to auto-populate the model state.
+	 *
+	 * Note. Calling getState in this method will result in recursion.
+	 *
+	 * @since   1.6
+	 *
+	 * @return void
+	 */
+	protected function populateState()
+	{
+		$app = Factory::getApplication();
+
+		// Load state from the request.
+		$pk = $app->input->getInt('id');
+		$this->setState('mywalk.id', $pk);
+
+		$offset = $app->input->getUInt('limitstart');
+		$this->setState('list.offset', $offset);
+
+		// Load the parameters.
+		$params = $app->getParams();
+		$this->setState('params', $params);
+	}
+
+	/**
+	 * Method to get walk data.
+	 *
+	 * @param   integer  $pk  The id of the walk.
+	 *
+	 * @return  object|boolean  Menu item data object on success, boolean false
+	 */
+	public function getItem($pk = null)
+	{
+		$pk = (!empty($pk)) ? $pk : (int) $this->getState('mywalk.id');
+
+			try
+			{
+				$db = $this->getDbo();
+				$query = $db->getQuery(true)
+					->select(
+						$this->getState(
+							'item.select', 'a.*'
+						)
+					);
+				$query->from('#__mywalks AS a')
+					->where('a.id = ' . (int) $pk);
+
+				$db->setQuery($query);
+
+				$data = $db->loadObject();
+
+				if (empty($data))
+				{
+					throw new \Exception(Text::_('COM_MYWALKS_ERROR_WALK_NOT_FOUND'), 404);
+				}
+			}
+			catch (\Exception $e)
+			{
+				if ($e->getCode() == 404)
+				{
+					// Need to go through the error handler to allow Redirect to work.
+					throw new \Exception($e->getMessage(), 404);
+				}
+				else
+				{
+					$this->setError($e);
+					$this->_item[$pk] = false;
+				}
+			}
+
+		return $data;
+	}
+	/**
+	 * Method to get walk visit data.
+	 *
+	 * @param   integer  $pk  The id of the walk.
+	 *
+	 * @return  object|boolean  Menu item data object on success, boolean false
+	 */
+	public function getReports($pk = null)
+	{
+		$pk = (!empty($pk)) ? $pk : (int) $this->getState('mywalk.id');
+
+		try
+		{
+			$db = $this->getDbo();
+			$query = $db->getQuery(true)
+			->select('b.*');
+			$query->from('#__mywalk_dates AS b')
+			->where('b.walk_id = ' . (int) $pk);
+			$query->order('`date` DESC');
+
+			$db->setQuery($query);
+
+			$data = $db->loadObjectList();
+
+			// It is OK to have a walk without visit data - handle it the view.
+		}
+		catch (\Exception $e)
+		{
+			if ($e->getCode() == 404)
+			{
+				// Need to go through the error handler to allow Redirect to work.
+				throw new \Exception($e->getMessage(), 404);
+			}
+			else
+			{
+				$this->setError($e);
+				$this->_item[$pk] = false;
+			}
+		}
+
+		return $data;
+	}
+}
+```
 #### Model file: MywalksModel
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    namespace Joomla\Component\Mywalks\Site\Model;
-    
-    defined('_JEXEC') or die;
-    
-    use Joomla\CMS\Factory;
-    use Joomla\CMS\MVC\Model\ListModel;
-    
-    /**
-     * This models supports retrieving lists of articles.
-     *
-     * @since  1.6
-     */
-    class MywalksModel extends ListModel
-    {
-        /**
-         * Constructor.
-         *
-         * @param   array  $config  An optional associative array of configuration settings.
-         *
-         * @see     \JController
-         * @since   1.6
-         */
-        public function __construct($config = array())
-        {
-            if (empty($config['filter_fields']))
-            {
-                $config['filter_fields'] = array(
-                    'id', 'a.id',
-                    'title', 'a.title',
-                );
-            }
-    
-            parent::__construct($config);
-        }
-    
-        /**
-         * Method to auto-populate the model state.
-         *
-         * This method should only be called once per instantiation and is designed
-         * to be called on the first call to the getState() method unless the model
-         * configuration flag to ignore the request is set.
-         *
-         * Note. Calling getState in this method will result in recursion.
-         *
-         * @param   string  $ordering   An optional ordering field.
-         * @param   string  $direction  An optional direction (asc|desc).
-         *
-         * @return  void
-         *
-         * @since   3.0.1
-         */
-        protected function populateState($ordering = 'ordering', $direction = 'ASC')
-        {
-            $app = Factory::getApplication();
-    
-            // List state information
-            $value = $app-&gt;input-&gt;get('limit', $app-&gt;get('list_limit', 0), 'uint');
-            $this-&gt;setState('list.limit', $value);
-    
-            $value = $app-&gt;input-&gt;get('limitstart', 0, 'uint');
-            $this-&gt;setState('list.start', $value);
-    
-            $orderCol = $app-&gt;input-&gt;get('filter_order', 'a.id');
-    
-            if (!in_array($orderCol, $this-&gt;filter_fields))
-            {
-                $orderCol = 'a.id';
-            }
-    
-            $this-&gt;setState('list.ordering', $orderCol);
-    
-            $listOrder = $app-&gt;input-&gt;get('filter_order_Dir', 'ASC');
-    
-            if (!in_array(strtoupper($listOrder), array('ASC', 'DESC', '')))
-            {
-                $listOrder = 'ASC';
-            }
-    
-            $this-&gt;setState('list.direction', $listOrder);
-    
-            $params = $app-&gt;getParams();
-            $this-&gt;setState('params', $params);
-    
-            //$this-&gt;setState('layout', $app-&gt;input-&gt;getString('layout'));
-        }
-    
-        /**
-         * Method to get a store id based on model configuration state.
-         *
-         * This is necessary because the model is used by the component and
-         * different modules that might need different sets of data or different
-         * ordering requirements.
-         *
-         * @param   string  $id  A prefix for the store id.
-         *
-         * @return  string  A store id.
-         *
-         * @since   1.6
-         */
-        protected function getStoreId($id = '')
-        {
-            // Compile the store id.
-    
-            return parent::getStoreId($id);
-        }
-    
-        /**
-         * Get the master query for retrieving a list of walks subject to the model state.
-         *
-         * @return  \JDatabaseQuery
-         *
-         * @since   1.6
-         */
-        protected function getListQuery()
-        {
-            // Get the current user for authorisation checks
-            $user = Factory::getUser();
-    
-            // Create a new query object.
-            $db    = $this-&gt;getDbo();
-            $query = $db-&gt;getQuery(true);
-    
-            // Select the required fields from the table.
-            $query-&gt;select(
-                $this-&gt;getState(
-                    'list.select',
-                    'a.*,
-                    (SELECT MAX(`date`) from #__mywalk_dates WHERE walk_id = a.id) AS last_visit,
-                    (SELECT count(`date`) from #__mywalk_dates WHERE walk_id = a.id) AS nvisits
-                    ')
-            );
-            $query-&gt;from('#__mywalks AS a');
-    
-            $params      = $this-&gt;getState('params');
-    
-            // Add the list ordering clause.
-            $query-&gt;order($this-&gt;getState('list.ordering', 'a.id') . ' ' . $this-&gt;getState('list.direction', 'ASC'));
-    
-            return $query;
-        }
-    
-        /**
-         * Method to get a list of walks.
-         *
-         * Overridden to inject convert the attribs field into a \JParameter object.
-         *
-         * @return  mixed  An array of objects on success, false on failure.
-         *
-         * @since   1.6
-         */
-        public function getItems()
-        {
-            $items  = parent::getItems();
-            return $items;
-        }
-    
-        /**
-         * Method to get the starting number of items for the data set.
-         *
-         * @return  integer  The starting number of items available in the data set.
-         *
-         * @since   3.0.1
-         */
-        public function getStart()
-        {
-            return $this-&gt;getState('list.start');
-        }
-    }
-</pre>
+```php
+ <?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+
+namespace J4xdemos\Component\Mywalks\Site\Model;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\Model\ListModel;
+
+/**
+ * This models supports retrieving lists of articles.
+ *
+ * @since  1.6
+ */
+class MywalksModel extends ListModel
+{
+	/**
+	 * Constructor.
+	 *
+	 * @param   array  $config  An optional associative array of configuration settings.
+	 *
+	 * @see     \JController
+	 * @since   1.6
+	 */
+	public function __construct($config = array())
+	{
+		if (empty($config['filter_fields']))
+		{
+			$config['filter_fields'] = array(
+				'id', 'a.id',
+				'title', 'a.title',
+			);
+		}
+
+		parent::__construct($config);
+	}
+
+	/**
+	 * Method to auto-populate the model state.
+	 *
+	 * This method should only be called once per instantiation and is designed
+	 * to be called on the first call to the getState() method unless the model
+	 * configuration flag to ignore the request is set.
+	 *
+	 * Note. Calling getState in this method will result in recursion.
+	 *
+	 * @param   string  $ordering   An optional ordering field.
+	 * @param   string  $direction  An optional direction (asc|desc).
+	 *
+	 * @return  void
+	 *
+	 * @since   3.0.1
+	 */
+	protected function populateState($ordering = 'ordering', $direction = 'ASC')
+	{
+		$app = Factory::getApplication();
+
+		// List state information
+		$value = $app->input->get('limit', $app->get('list_limit', 0), 'uint');
+		$this->setState('list.limit', $value);
+
+		$value = $app->input->get('limitstart', 0, 'uint');
+		$this->setState('list.start', $value);
+
+		$orderCol = $app->input->get('filter_order', 'a.id');
+
+		if (!in_array($orderCol, $this->filter_fields))
+		{
+			$orderCol = 'a.id';
+		}
+
+		$this->setState('list.ordering', $orderCol);
+
+		$listOrder = $app->input->get('filter_order_Dir', 'ASC');
+
+		if (!in_array(strtoupper($listOrder), array('ASC', 'DESC', '')))
+		{
+			$listOrder = 'ASC';
+		}
+
+		$this->setState('list.direction', $listOrder);
+
+		$params = $app->getParams();
+		$this->setState('params', $params);
+
+		//$this->setState('layout', $app->input->getString('layout'));
+	}
+
+	/**
+	 * Method to get a store id based on model configuration state.
+	 *
+	 * This is necessary because the model is used by the component and
+	 * different modules that might need different sets of data or different
+	 * ordering requirements.
+	 *
+	 * @param   string  $id  A prefix for the store id.
+	 *
+	 * @return  string  A store id.
+	 *
+	 * @since   1.6
+	 */
+	protected function getStoreId($id = '')
+	{
+		// Compile the store id.
+
+		return parent::getStoreId($id);
+	}
+
+	/**
+	 * Get the master query for retrieving a list of walks subject to the model state.
+	 *
+	 * @return  \JDatabaseQuery
+	 *
+	 * @since   1.6
+	 */
+	protected function getListQuery()
+	{
+		// Get the current user for authorisation checks
+		$user = Factory::getUser();
+
+		// Create a new query object.
+		$db    = $this->getDbo();
+		$query = $db->getQuery(true);
+
+		// Select the required fields from the table.
+		$query->select(
+			$this->getState(
+				'list.select',
+				'a.*,
+				(SELECT MAX(`date`) from #__mywalk_dates WHERE walk_id = a.id) AS last_visit,
+				(SELECT count(`date`) from #__mywalk_dates WHERE walk_id = a.id) AS nvisits
+				')
+		);
+		$query->from('#__mywalks AS a');
+
+		$params      = $this->getState('params');
+
+		// Add the list ordering clause.
+		$query->order($this->getState('list.ordering', 'a.id') . ' ' . $this->getState('list.direction', 'ASC'));
+
+		return $query;
+	}
+
+	/**
+	 * Method to get a list of walks.
+	 *
+	 * Overridden to inject convert the attribs field into a \JParameter object.
+	 *
+	 * @return  mixed  An array of objects on success, false on failure.
+	 *
+	 * @since   1.6
+	 */
+	public function getItems()
+	{
+		$items  = parent::getItems();
+		return $items;
+	}
+
+	/**
+	 * Method to get the starting number of items for the data set.
+	 *
+	 * @return  integer  The starting number of items available in the data set.
+	 *
+	 * @since   3.0.1
+	 */
+	public function getStart()
+	{
+		return $this->getState('list.start');
+	}
+}
+```
 
 ## Control Flow
 
@@ -976,46 +975,45 @@ invalid.
 
 #### DisplayController
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    namespace Joomla\Component\Mywalks\Site\Controller;
-    
-    defined('_JEXEC') or die;
-    
-    use Joomla\CMS\MVC\Controller\BaseController;
-    
-    /**
-     * Mywalks Component Controller
-     *
-     * @since  1.5
-     */
-    class DisplayController extends BaseController
-    {
-        /**
-         * Method to display a view.
-         *
-         * @param   boolean  $cachable   If true, the view output will be cached
-         * @param   array    $urlparams  An array of safe URL parameters and their variable types, for valid values see {@link \JFilterInput::clean()}.
-         *
-         * @return  static  This object to support chaining.
-         *
-         * @since   1.5
-         */
-        public function display($cachable = false, $urlparams = array())
-        {
-            return parent::display();
-        }
-    }
-</pre>
+```
+<?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+namespace J4xdemos\Component\Mywalks\Site\Controller;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\MVC\Controller\BaseController;
+
+/**
+ * Mywalks Component Controller
+ *
+ * @since  1.5
+ */
+class DisplayController extends BaseController
+{
+	/**
+	 * Method to display a view.
+	 *
+	 * @param   boolean  $cachable   If true, the view output will be cached
+	 * @param   array    $urlparams  An array of safe URL parameters and their variable types, for valid values see {@link \JFilterInput::clean()}.
+	 *
+	 * @return  static  This object to support chaining.
+	 *
+	 * @since   1.5
+	 */
+	public function display($cachable = false, $urlparams = array())
+	{
+		return parent::display();
+	}
+}
+```
 ### Essential Administrator Files
 
 Although we are still developing the code for the Site display, some
@@ -1025,129 +1023,127 @@ the menu module to create menu items.
 
 #### The services provider file: administrator/components/com\_mywalks/services/provider.php
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Administrator
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    defined('_JEXEC') or die;
-    
-    //use Joomla\CMS\Categories\CategoryFactoryInterface;
-    use Joomla\CMS\Component\Router\RouterFactoryInterface;
-    use Joomla\CMS\Dispatcher\ComponentDispatcherFactoryInterface;
-    use Joomla\CMS\Extension\ComponentInterface;
-    //use Joomla\CMS\Extension\MVCComponent;
-    use Joomla\CMS\Extension\Service\Provider\CategoryFactory;
-    use Joomla\CMS\Extension\Service\Provider\ComponentDispatcherFactory;
-    use Joomla\CMS\Extension\Service\Provider\MVCFactory;
-    use Joomla\CMS\Extension\Service\Provider\RouterFactory;
-    use Joomla\CMS\HTML\Registry;
-    use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
-    use Joomla\Component\Mywalks\Administrator\Extension\MywalksComponent;
-    use Joomla\DI\Container;
-    use Joomla\DI\ServiceProviderInterface;
-    
-    /**
-     * The mywalks service provider.
-     *
-     * @since  4.0.0
-     */
-    return new class implements ServiceProviderInterface
-    {
-        /**
-         * Registers the service provider with a DI container.
-         *
-         * @param   Container  $container  The DI container.
-         *
-         * @return  void
-         *
-         * @since   4.0.0
-         */
-        public function register(Container $container)
-        {
-            $container-&gt;registerServiceProvider(new CategoryFactory('\\Joomla\\Component\\Mywalks'));
-            $container-&gt;registerServiceProvider(new MVCFactory('\\Joomla\\Component\\Mywalks'));
-            $container-&gt;registerServiceProvider(new ComponentDispatcherFactory('\\Joomla\\Component\\Mywalks'));
-            $container-&gt;registerServiceProvider(new RouterFactory('\\Joomla\\Component\\Mywalks'));
-            $container-&gt;set(
-                    ComponentInterface::class,
-                    function (Container $container)
-                    {
-                        $component = new MywalksComponent($container-&gt;get(ComponentDispatcherFactoryInterface::class));
-    
-                        $component-&gt;setRegistry($container-&gt;get(Registry::class));
-                        $component-&gt;setMVCFactory($container-&gt;get(MVCFactoryInterface::class));
-    //                  $component-&gt;setCategoryFactory($container-&gt;get(CategoryFactoryInterface::class));
-                        $component-&gt;setRouterFactory($container-&gt;get(RouterFactoryInterface::class));
-    
-                        return $component;
-            }
-            );
-        }
-    };
-</pre>
+```
+<?php
+/**
+ * @package     Mywalks.Administrator
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+defined('_JEXEC') or die;
+
+//use Joomla\CMS\Categories\CategoryFactoryInterface;
+use Joomla\CMS\Component\Router\RouterFactoryInterface;
+use Joomla\CMS\Dispatcher\ComponentDispatcherFactoryInterface;
+use Joomla\CMS\Extension\ComponentInterface;
+//use Joomla\CMS\Extension\MVCComponent;
+use Joomla\CMS\Extension\Service\Provider\CategoryFactory;
+use Joomla\CMS\Extension\Service\Provider\ComponentDispatcherFactory;
+use Joomla\CMS\Extension\Service\Provider\MVCFactory;
+use Joomla\CMS\Extension\Service\Provider\RouterFactory;
+use Joomla\CMS\HTML\Registry;
+use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
+use J4xdemos\Component\Mywalks\Administrator\Extension\MywalksComponent;
+use Joomla\DI\Container;
+use Joomla\DI\ServiceProviderInterface;
+
+/**
+ * The mywalks service provider.
+ *
+ * @since  4.0.0
+ */
+return new class implements ServiceProviderInterface
+{
+	/**
+	 * Registers the service provider with a DI container.
+	 *
+	 * @param   Container  $container  The DI container.
+	 *
+	 * @return  void
+	 *
+	 * @since   4.0.0
+	 */
+	public function register(Container $container)
+	{
+		$container->registerServiceProvider(new CategoryFactory('\\J4xdemos\\Component\\Mywalks'));
+		$container->registerServiceProvider(new MVCFactory('\\J4xdemos\\Component\\Mywalks'));
+		$container->registerServiceProvider(new ComponentDispatcherFactory('\\J4xdemos\\Component\\Mywalks'));
+		$container->registerServiceProvider(new RouterFactory('\\J4xdemos\\Component\\Mywalks'));
+		$container->set(
+				ComponentInterface::class,
+				function (Container $container)
+				{
+					$component = new MywalksComponent($container->get(ComponentDispatcherFactoryInterface::class));
+
+					$component->setRegistry($container->get(Registry::class));
+					$component->setMVCFactory($container->get(MVCFactoryInterface::class));
+//					$component->setCategoryFactory($container->get(CategoryFactoryInterface::class));
+					$component->setRouterFactory($container->get(RouterFactoryInterface::class));
+
+					return $component;
+		}
+		);
+	}
+};
+```
 #### The component boot file: administrator/components/com\_mywalks/Extension/MywalksComponent.php
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Joomla.Administrator
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    namespace Joomla\Component\Mywalks\Administrator\Extension;
-    
-    defined('JPATH_PLATFORM') or die;
-    
-    use Joomla\CMS\Application\SiteApplication;
-    use Joomla\CMS\Component\Router\RouterServiceInterface;
-    use Joomla\CMS\Component\Router\RouterServiceTrait;
-    use Joomla\CMS\Extension\BootableExtensionInterface;
-    use Joomla\CMS\Extension\MVCComponent;
-    use Joomla\CMS\Factory;
-    use Joomla\CMS\HTML\HTMLRegistryAwareTrait;
-    use Psr\Container\ContainerInterface;
-    
-    /**
-     * Component class for com_mywalks
-     *
-     * @since  4.0.0
-     */
-    class MywalksComponent extends MVCComponent implements
-    BootableExtensionInterface, RouterServiceInterface
-    {
-        use RouterServiceTrait;
-        use HTMLRegistryAwareTrait;
-    
-        /**
-         * Booting the extension. This is the function to set up the environment of the extension like
-         * registering new class loaders, etc.
-         *
-         * If required, some initial set up can be done from services of the container, eg.
-         * registering HTML services.
-         *
-         * @param   ContainerInterface  $container  The container
-         *
-         * @return  void
-         *
-         * @since   4.0.0
-         */
-        public function boot(ContainerInterface $container)
-        {
-            //$this-&gt;getRegistry()-&gt;register('mywalksadministrator', new AdministratorService);
-        }
-    }
-</pre>
+```
+<?php
+/**
+ * @package     Joomla.Administrator
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+namespace J4xdemos\Component\Mywalks\Administrator\Extension;
+
+defined('JPATH_PLATFORM') or die;
+
+use Joomla\CMS\Application\SiteApplication;
+use Joomla\CMS\Component\Router\RouterServiceInterface;
+use Joomla\CMS\Component\Router\RouterServiceTrait;
+use Joomla\CMS\Extension\BootableExtensionInterface;
+use Joomla\CMS\Extension\MVCComponent;
+use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLRegistryAwareTrait;
+use Psr\Container\ContainerInterface;
+
+/**
+ * Component class for com_mywalks
+ *
+ * @since  4.0.0
+ */
+class MywalksComponent extends MVCComponent implements
+BootableExtensionInterface, RouterServiceInterface
+{
+	use RouterServiceTrait;
+	use HTMLRegistryAwareTrait;
+
+	/**
+	 * Booting the extension. This is the function to set up the environment of the extension like
+	 * registering new class loaders, etc.
+	 *
+	 * If required, some initial set up can be done from services of the container, eg.
+	 * registering HTML services.
+	 *
+	 * @param   ContainerInterface  $container  The container
+	 *
+	 * @return  void
+	 *
+	 * @since   4.0.0
+	 */
+	public function boot(ContainerInterface $container)
+	{
+		//$this->getRegistry()->register('mywalksadministrator', new AdministratorService);
+	}
+}
+```
 For the moment the call to register the Administrator Service is
 commented out. That results in a run-time error when invoking the
 Mywalks component from the Administrator interface. Something to come
@@ -1182,102 +1178,102 @@ There are no menu items for individual walks. They are not wanted and
 there is no way to generate them. A custom router is required,
 consisting of two files: Router.php and MywalksNomenuRules.php.
 
-#### The Router File: component/com\_mywalks/Services/Router.php
+#### The Router File: component/com\_mywalks/Service/Router.php
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    namespace Joomla\Component\Mywalks\Site\Service;
-    
-    defined('_JEXEC') or die;
-    
-    use Joomla\CMS\Application\SiteApplication;
-    use Joomla\CMS\Categories\CategoryFactoryInterface;
-    use Joomla\CMS\Component\ComponentHelper;
-    use Joomla\CMS\Component\Router\RouterView;
-    use Joomla\CMS\Component\Router\RouterViewConfiguration;
-    use Joomla\CMS\Component\Router\Rules\MenuRules;
-    //use Joomla\CMS\Component\Router\Rules\NomenuRules;
-    use Joomla\Component\Mywalks\Site\Service\MywalksNomenuRules as NomenuRules;
-    use Joomla\CMS\Component\Router\Rules\StandardRules;
-    use Joomla\CMS\Menu\AbstractMenu;
-    use Joomla\Database\DatabaseInterface;
-    
-    /**
-     * Routing class of com_mywalks
-     *
-     * @since  3.3
-     */
-    class Router extends RouterView
-    {
-        protected $noIDs = false;
-    
-        /**
-         * The category factory
-         *
-         * @var CategoryFactoryInterface
-         *
-         * @since  4.0.0
-         */
-        private $categoryFactory;
-    
-        /**
-         * The db
-         *
-         * @var DatabaseInterface
-         *
-         * @since  4.0.0
-         */
-        private $db;
-    
-        /**
-         * Mywalks Component router constructor
-         *
-         * @param   SiteApplication           $app              The application object
-         * @param   AbstractMenu              $menu             The menu object to work with
-         * @param   CategoryFactoryInterface  $categoryFactory  The category object
-         * @param   DatabaseInterface         $db               The database object
-         */
-        public function __construct(SiteApplication $app, AbstractMenu $menu,
-                CategoryFactoryInterface $categoryFactory, DatabaseInterface $db)
-        {
-            $this-&gt;categoryFactory = $categoryFactory;
-            $this-&gt;db              = $db;
-    
-            $params = ComponentHelper::getParams('com_mywalks');
-            $this-&gt;noIDs = (bool) $params-&gt;get('sef_ids');
-    
-            $mywalks = new RouterViewConfiguration('mywalks');
-            $mywalks-&gt;setKey('id');
-            $this-&gt;registerView($mywalks);
-    
-            $mywalk = new RouterViewConfiguration('mywalk');
-            $mywalk-&gt;setKey('id');
-            $this-&gt;registerView($mywalk);
-    
-            parent::__construct($app, $menu);
-    
-            $this-&gt;attachRule(new MenuRules($this));
-            $this-&gt;attachRule(new StandardRules($this));
-            $this-&gt;attachRule(new NomenuRules($this));
-        }
-    }
-</pre>
+```
+<?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+
+namespace J4xdemos\Component\Mywalks\Site\Service;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Application\SiteApplication;
+use Joomla\CMS\Categories\CategoryFactoryInterface;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Component\Router\RouterView;
+use Joomla\CMS\Component\Router\RouterViewConfiguration;
+use Joomla\CMS\Component\Router\Rules\MenuRules;
+//use Joomla\CMS\Component\Router\Rules\NomenuRules;
+use J4xdemos\Component\Mywalks\Site\Service\MywalksNomenuRules as NomenuRules;
+use Joomla\CMS\Component\Router\Rules\StandardRules;
+use Joomla\CMS\Menu\AbstractMenu;
+use Joomla\Database\DatabaseInterface;
+
+/**
+ * Routing class of com_mywalks
+ *
+ * @since  3.3
+ */
+class Router extends RouterView
+{
+	protected $noIDs = false;
+
+	/**
+	 * The category factory
+	 *
+	 * @var CategoryFactoryInterface
+	 *
+	 * @since  4.0.0
+	 */
+	private $categoryFactory;
+
+	/**
+	 * The db
+	 *
+	 * @var DatabaseInterface
+	 *
+	 * @since  4.0.0
+	 */
+	private $db;
+
+	/**
+	 * Mywalks Component router constructor
+	 *
+	 * @param   SiteApplication           $app              The application object
+	 * @param   AbstractMenu              $menu             The menu object to work with
+	 * @param   CategoryFactoryInterface  $categoryFactory  The category object
+	 * @param   DatabaseInterface         $db               The database object
+	 */
+	public function __construct(SiteApplication $app, AbstractMenu $menu,
+			CategoryFactoryInterface $categoryFactory, DatabaseInterface $db)
+	{
+		$this->categoryFactory = $categoryFactory;
+		$this->db              = $db;
+
+		$params = ComponentHelper::getParams('com_mywalks');
+		$this->noIDs = (bool) $params->get('sef_ids');
+
+		$mywalks = new RouterViewConfiguration('mywalks');
+		$mywalks->setKey('id');
+		$this->registerView($mywalks);
+
+		$mywalk = new RouterViewConfiguration('mywalk');
+		$mywalk->setKey('id');
+		$this->registerView($mywalk);
+
+		parent::__construct($app, $menu);
+
+		$this->attachRule(new MenuRules($this));
+		$this->attachRule(new StandardRules($this));
+		$this->attachRule(new NomenuRules($this));
+	}
+}
+```
 
 Notice the lines that define and use custom rules:
 
-<pre class="language-markup">
+```php
     use Joomla\Component\Mywalks\Site\Service\MywalksNomenuRules as NomenuRules;
     ...
-            $this-&gt;attachRule(new NomenuRules($this));
-</pre>
+            $this->attachRule(new NomenuRules($this));
+```
 
 The rules include a *build* function to create the links to individual
 walks, and a *parse* function to translate an incoming SEF url to an
@@ -1286,121 +1282,120 @@ menu item as it is take care of by the MenuRules rules.
 
 #### The Router Rules file: components/my\_walks/Service/MywalksNomenuRules.php
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * Joomla! Content Management System
-     *
-     * @copyright  Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license    GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    namespace Joomla\Component\Mywalks\Site\Service;
-    
-    defined('JPATH_PLATFORM') or die;
-    
-    use Joomla\CMS\Component\Router\RouterView;
-    use Joomla\CMS\Component\Router\Rules\RulesInterface;
-    
-    /**
-     * Rule to process URLs without a menu item
-     *
-     * @since  3.4
-     */
-    class MywalksNomenuRules implements RulesInterface
-    {
-        /**
-         * Router this rule belongs to
-         *
-         * @var RouterView
-         * @since 3.4
-         */
-        protected $router;
-    
-        /**
-         * Class constructor.
-         *
-         * @param   RouterView  $router  Router this rule belongs to
-         *
-         * @since   3.4
-         */
-        public function __construct(RouterView $router)
-        {
-            $this-&gt;router = $router;
-        }
-    
-        /**
-         * Dummymethod to fullfill the interface requirements
-         *
-         * @param   array  &amp;$query  The query array to process
-         *
-         * @return  void
-         *
-         * @since   3.4
-         * @codeCoverageIgnore
-         */
-        public function preprocess(&amp;$query)
-        {
-            $test = 'Test';
-        }
-    
-        /**
-         * Parse a menu-less URL
-         *
-         * @param   array  &amp;$segments  The URL segments to parse
-         * @param   array  &amp;$vars      The vars that result from the segments
-         *
-         * @return  void
-         *
-         * @since   3.4
-         */
-        public function parse(&amp;$segments, &amp;$vars)
-        {
-            //with this url: http://localhost/j4x/my-walks/mywalk-n/walk-title.html
-            // segments: [[0] =&gt; mywalk-n, [1] =&gt; walk-title]
-            // vars: [[option] =&gt; com_mywalks, [view] =&gt; mywalks, [id] =&gt; 0]
-    
-            $vars['view'] = 'mywalk';
-            $vars['id'] = substr($segments[0], strpos($segments[0], '-') + 1);
-            array_shift($segments);
-            array_shift($segments);
-            return;
-        }
-    
-        /**
-         * Build a menu-less URL
-         *
-         * @param   array  &amp;$query     The vars that should be converted
-         * @param   array  &amp;$segments  The URL segments to create
-         *
-         * @return  void
-         *
-         * @since   3.4
-         */
-        public function build(&amp;$query, &amp;$segments)
-        {
-            // content of $query ($segments is empty or [[0] =&gt; mywalk-3])
-            // when called by the menu: [[option] =&gt; com_mywalks, [Itemid] =&gt; 126]
-            // when called by the component: [[option] =&gt; com_mywalks, [view] =&gt; mywalk, [id] =&gt; 1, [Itemid] =&gt; 126]
-            // when called from a module: [[option] =&gt; com_mywalks, [view] =&gt; mywalks, [format] =&gt; html, [Itemid] =&gt; 126]
-            // when called from breadcrumbs: [[option] =&gt; com_mywalks, [view] =&gt; mywalks, [Itemid] =&gt; 126]
-    
-            // the url should look like this: /site-root/mywalks/walk-n/walk-title.html
-    
-            // if the view is not mywalk - the single walk view
-            if (!isset($query['view']) || (isset($query['view']) &amp;&amp; $query['view'] !== 'mywalk') || isset($query['format']))
-            {
-                return;
-            }
-            $segments[] = $query['view'] . '-' . $query['id'];
-            $segments[] = $query['slug'];
-            unset($query['view']);
-            unset($query['id']);
-            unset($query['slug']);
-        }
-    }
-</pre>
+```php
+<?php
+/**
+ * Joomla! Content Management System
+ *
+ * @copyright  Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+namespace J4xdemos\Component\Mywalks\Site\Service;
+
+defined('JPATH_PLATFORM') or die;
+
+use Joomla\CMS\Component\Router\RouterView;
+use Joomla\CMS\Component\Router\Rules\RulesInterface;
+
+/**
+ * Rule to process URLs without a menu item
+ *
+ * @since  3.4
+ */
+class MywalksNomenuRules implements RulesInterface
+{
+	/**
+	 * Router this rule belongs to
+	 *
+	 * @var RouterView
+	 * @since 3.4
+	 */
+	protected $router;
+
+	/**
+	 * Class constructor.
+	 *
+	 * @param   RouterView  $router  Router this rule belongs to
+	 *
+	 * @since   3.4
+	 */
+	public function __construct(RouterView $router)
+	{
+		$this->router = $router;
+	}
+
+	/**
+	 * Dummymethod to fullfill the interface requirements
+	 *
+	 * @param   array  &$query  The query array to process
+	 *
+	 * @return  void
+	 *
+	 * @since   3.4
+	 * @codeCoverageIgnore
+	 */
+	public function preprocess(&$query)
+	{
+		$test = 'Test';
+	}
+
+	/**
+	 * Parse a menu-less URL
+	 *
+	 * @param   array  &$segments  The URL segments to parse
+	 * @param   array  &$vars      The vars that result from the segments
+	 *
+	 * @return  void
+	 *
+	 * @since   3.4
+	 */
+	public function parse(&$segments, &$vars)
+	{
+		//with this url: http://localhost/j4x/my-walks/mywalk-n/walk-title.html
+		// segments: [[0] => mywalk-n, [1] => walk-title]
+		// vars: [[option] => com_mywalks, [view] => mywalks, [id] => 0]
+
+		$vars['view'] = 'mywalk';
+		$vars['id'] = substr($segments[0], strpos($segments[0], '-') + 1);
+		array_shift($segments);
+		array_shift($segments);
+		return;
+	}
+
+	/**
+	 * Build a menu-less URL
+	 *
+	 * @param   array  &$query     The vars that should be converted
+	 * @param   array  &$segments  The URL segments to create
+	 *
+	 * @return  void
+	 *
+	 * @since   3.4
+	 */
+	public function build(&$query, &$segments)
+	{
+		// content of $query ($segments is empty or [[0] => mywalk-3])
+		// when called by the menu: [[option] => com_mywalks, [Itemid] => 126]
+		// when called by the component: [[option] => com_mywalks, [view] => mywalk, [id] => 1, [Itemid] => 126]
+		// when called from a module: [[option] => com_mywalks, [view] => mywalks, [format] => html, [Itemid] => 126]
+		// when called from breadcrumbs: [[option] => com_mywalks, [view] => mywalks, [Itemid] => 126]
+
+		// the url should look like this: /site-root/mywalks/walk-n/walk-title.html
+
+		// if the view is not mywalk - the single walk view
+		if (!isset($query['view']) || (isset($query['view']) && $query['view'] !== 'mywalk') || isset($query['format']))
+		{
+			return;
+		}
+		$segments[] = $query['view'] . '-' . $query['id'];
+		$segments[] = $query['slug'];
+		unset($query['view']);
+		unset($query['id']);
+		unset($query['slug']);
+	}
+}
+```
 When there is a menu item for a mywalks list page the MywalksNomenuRules
 build function will be called for every internal link in a page: in
 modules, menus and even content articles. So watch out for run-time
