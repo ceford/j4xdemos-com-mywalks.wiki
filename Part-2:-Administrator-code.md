@@ -61,7 +61,7 @@ regret it\!
 Just a reminder of the Admin folder structure from the manifest
 mywalks.xml file:
 
-``` 
+``` php
     <administration>
         <files folder="admin">
             <file>access.xml</file>
@@ -114,6 +114,7 @@ To explain fragments of the file piece by piece
 
 #### The namespace and use statements
 
+```php
     namespace Joomla\Component\Mywalks\Administrator\View\Mywalks;
     
     defined('_JEXEC') or die;
@@ -124,6 +125,7 @@ To explain fragments of the file piece by piece
     use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
     use Joomla\CMS\Toolbar\Toolbar;
     use Joomla\CMS\Toolbar\ToolbarHelper;
+```
 
 The namespace statement must come before any executable statements, so
 before the check that this script has been loaded by Joomla and not
@@ -134,6 +136,7 @@ and you might be missing ones you do.
 
 #### The class statements
 
+```php
     class HtmlView extends BaseHtmlView
     {
         protected $items;
@@ -142,13 +145,14 @@ and you might be missing ones you do.
         public $filterForm;
         public $activeFilters;
         protected $sidebar;
+```
 
 When the tmpl file uses $this it is referring to this class. So
 $this-\>items needs to be populated with walk data in this file.
 
 #### The display function
 
-``` 
+``` php
     public function display($tpl = null)
     {
         $this->items         = $this->get('Items');
@@ -177,7 +181,7 @@ whatever it returns.
 
 #### The addToolbar function
 
-``` 
+``` php
    protected function addToolbar()
     {
         // Get the toolbar object instance
@@ -212,6 +216,7 @@ explained here.
 
 #### Setting some variables
 
+```php
     $listOrder = $this->escape($this->state->get('list.ordering'));
     $listDirn  = $this->escape($this->state->get('list.direction'));
     $states = array (
@@ -221,6 +226,7 @@ explained here.
             '-2' => Text::_('JTRASHED')
     );
     $editIcon = '<span class="fa fa-pen-square mr-2" aria-hidden="true"></span>';
+```
 
 It is sometimes helpful to create pieces of text within the top php
 section for use later. It makes the code more readable and in some cases
@@ -229,12 +235,14 @@ a function many times.
 
 #### The Form tag
 
+```php
     <form action="<?php echo Route::_('index.php?option=com_mywalks'); ?>" 
         method="post" name="adminForm" id="adminForm">
         <div class="row">
             <div class="col-md-12">
                 <div id="j-main-container" class="j-main-container">
                     <?php echo LayoutHelper::render('joomla.searchtools.default', array('view' => $this)); ?>
+```
 
 When submitted the form calls itself. The actions it can take involve
 changing the sort order or changing the state of one or more walks.
@@ -247,6 +255,7 @@ Bootstrap 4 markup is not covered in this tutorial\!
 
 #### The No Data Alert
 
+```php
     <?php if (empty($this->items)) : ?>
         <div class="alert alert-info">
             <span class="fa fa-info-circle" aria-hidden="true"></span>
@@ -254,6 +263,7 @@ Bootstrap 4 markup is not covered in this tutorial\!
             <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
         </div>
     <?php else : ?>
+```
 
 If there are no data returned, for example if the Trashed state filter
 has been selected and there are no trashed walks, a simple message is
@@ -262,6 +272,7 @@ displayed.
 
 #### The Data Table
 
+```php
     <table class="table" id="mywalksList">
         <caption id="captionTable">
             <?php echo Text::_('COM_MYWALKS_MYWALKS_TABLE_CAPTION'); ?>, 
@@ -275,12 +286,14 @@ displayed.
                 <th scope="col" style="width:1%; min-width:85px" class="text-center">
                     <?php echo HTMLHelper::_('searchtools.sort', 'JSTATUS', 'a.state', $listDirn, $listOrder); ?>
                 </th>
+```
 
 The HTMLHelper here creates the check all checkbox and the column
 sorting feature in the table header.
 
 #### The Table Rows
 
+```php
     </thead>
     <tbody>
     <?php
@@ -302,6 +315,7 @@ sorting feature in the table header.
             <td class="">
                 <?php echo $item->description; ?>
             </td>
+```
 
 To create the table of results the code cycles through each of the
 $items, creating one row for each $item. The item results are accessed
@@ -310,7 +324,7 @@ so on.
 
 #### Pagination
 
-``` 
+``` php
         <?php endforeach; ?>
     </tbody>
 </table>
@@ -325,7 +339,7 @@ the html code to render a page selector. Otherwise it returns nothing.
 
 #### The Hidden Variables
 
-``` 
+``` php
     <input type="hidden" name="task" value="">
     <input type="hidden" name="boxchecked" value="0">
     <?php echo HTMLHelper::_('form.token'); ?>
@@ -347,6 +361,7 @@ Notice the file naming convention. Stick to it or the filter will not
 appear. There are typically two parts to the xml content: the filter and
 the list.
 
+```xml
     <?xml version="1.0" encoding="utf-8"?>
     <form>
         <fields name="filter">
@@ -394,6 +409,7 @@ the list.
             />
         </fields>
     </form>
+```
 
 In this case the filter tools bar will contain a text search form field
 and a status form fiel. You could add more fields - for example a
@@ -407,6 +423,7 @@ See your downloaded code for the full file with its Joomla doc blocks.
 
 #### The class constructor
 
+```php
     class MywalksModel extends ListModel
     {
         public function __construct($config = array())
@@ -422,6 +439,7 @@ See your downloaded code for the full file with its Joomla doc blocks.
     
             parent::__construct($config);
         }
+```
 
 This is where the filter fields added to the mywalks\_filter.xml must be
 declared to make them appear in the output. The parent ListModel has a
@@ -431,7 +449,7 @@ its parent too.
 
 #### The populateState method
 
-``` 
+``` php
     protected function populateState($ordering = 'a.id', $direction = 'asc')
     {
         $search = $this->getUserStateFromRequest($this->context . '.filter.search', 'filter_search');
@@ -453,7 +471,7 @@ ordering and direction if none are passed to this function.
 
 #### The getStoreId method
 
-``` 
+``` php
     protected function getStoreId($id = '')
     {
         // Compile the store id.
@@ -471,7 +489,7 @@ in the same page load.
 
 #### The getListQuery function
 
-``` 
+``` php
     protected function getListQuery()
     {
         // Create a new query object.
@@ -554,7 +572,7 @@ stage.
 
 #### The getItems function
 
-``` 
+``` php
     public function getItems()
     {
         $items = parent::getItems();
@@ -572,6 +590,7 @@ be callsed.
 Note: this is the controller file with th doc blocks removed. Put them
 in or leave them in on any component you create.
 
+```php
     namespace Joomla\Component\Mywalks\Administrator\Controller;
     
     defined('_JEXEC') or die;
@@ -587,6 +606,7 @@ in or leave them in on any component you create.
             return parent::display();
         }
     }
+```
 
 The only job the controller has to do is define the default component
 view.
@@ -611,6 +631,7 @@ and a different set of buttons. See the downloaded code.
 
 #### The form tab top code
 
+```php
     <form action="<?php echo Route::_('index.php?option=com_mywalks&view=mywalk&layout=edit&id=' . (int) $this->item->id); ?>"
         method="post" name="adminForm" id="mywalks-form" class="form-validate">
     
@@ -620,7 +641,7 @@ and a different set of buttons. See the downloaded code.
             <?php echo HTMLHelper::_('uitab.startTabSet', 'myTab', array('active' => 'details')); ?>
     
             <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'details', Text::_('COM_MYWALKS_MYWALK_TAB_DETAILS')); ?>
-
+```
 Notice tha the form action refers to itself. In this case the id is
 different in case we need to implement a custom form validator. The
 LayoutHelper::render function puts the walk Title above the rest of the
@@ -634,7 +655,7 @@ implemented here.
 
 #### The details tab and its form fields
 
-``` 
+``` php
         <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'details', Text::_('COM_MYWALKS_MYWALK_TAB_DETAILS')); ?>
         <div class="row">
             <div class="col-md-9">
@@ -663,7 +684,7 @@ of the parent div width.
 
 #### The options tab and its form fields
 
-``` 
+``` php
         <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'options', Text::_('COM_MYWALKS_MYWALK_TAB_OPTIONS')); ?>
         <div class="row">
             <div class="col-md-12">
@@ -677,7 +698,7 @@ of the parent div width.
 
 #### The picture tab and its form fields
 
-``` 
+``` php
         <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'picture', Text::_('COM_MYWALKS_MYWALK_TAB_PICTURE')); ?>
         <div class="row">
             <div class="col-md-12">
@@ -706,6 +727,7 @@ will appear in the order given here.
 
 #### The details fields
 
+```xml
     <?xml version="1.0" encoding="utf-8"?>
     <form>
     
@@ -760,7 +782,7 @@ will appear in the order given here.
             </field>
     
         </fieldset>
-
+```
 The id field is set to read only because the id is allocated on saving
 and must not be changed. Notice the different field types: number, text,
 textarea, decimel and list. Various attributes are set here, such as
@@ -768,7 +790,7 @@ class, readonly, size and so on.
 
 #### The options fields
 
-``` 
+``` xml
     <fieldset name="options" label="COM_MYWALKS_MYWALK_TAB_OPTIONS">
         <field name="toilets"
             type="list"
@@ -805,7 +827,7 @@ be preferable, for example a bog facto on a scale of 1 to 5.
 
 #### The picture fields
 
-``` 
+``` xml
     <fieldset name="picture" label="COM_MYWALKS_MYWALK_TAB_PICTURE">
 
         <field
@@ -850,7 +872,7 @@ does not need much comment.
 
 #### The getTable function
 
-``` 
+``` php
     public function getTable($name = '', $prefix = '', $options = array())
     {
         $name = 'mywalks';
@@ -871,6 +893,7 @@ file does that the Table file does not.
 
 ### The Table file - Table/MywalksTable.php
 
+```php
     namespace Joomla\Component\Mywalks\Administrator\Table;
     
     defined('JPATH_PLATFORM') or die;
@@ -885,9 +908,10 @@ file does that the Table file does not.
             parent::__construct('#__mywalks', 'id', $db);
         }
     }
-
+```
 ### The Controller file - Controller/MywalkController
 
+```php
     namespace Joomla\Component\Mywalks\Administrator\Controller;
     
     defined('_JEXEC') or die;
@@ -897,6 +921,7 @@ file does that the Table file does not.
     class MywalkController extends FormController
     {
     }
+```
 
 This file does nothing\! All of the required actions are executed by the
 parent Class.
@@ -923,7 +948,7 @@ state variable.
 
 Extract from Mywalk\_datesModel.php
 
-``` 
+``` php
     protected function populateState($ordering = 'a.id', $direction = 'asc')
     {
         $app = Factory::getApplication();
@@ -943,6 +968,7 @@ dealing with. And we put the walk id into a hidden form variable.
 
 Extract from tmpl/Mywalk\_dates/default.php
 
+```php
     $editIcon = '<span class="fa fa-pen-square mr-2" aria-hidden="true"></span>';
     $title = MywalksHelper::getWalkTitle($this->state->get('walk_id'))->title;
     $walk_id = $this->state->get('walk_id')
@@ -956,6 +982,7 @@ Extract from tmpl/Mywalk\_dates/default.php
                     <?php echo HTMLHelper::_('form.token'); ?>
     ...
     </form>
+```
 
 The walk dates list has a link to existing visits so we don't need the
 walk id to edit existing visits. The ***'New***' button does not help
@@ -964,6 +991,7 @@ committed to the database, when it takes the next available value. We
 pick up the walk id in tmp/mywalk\_date/edit.php and set the value of
 the walk id in the form field:
 
+```php
     $app = Factory::getApplication();
     $walk_id = $app->getUserState('com_mywalks.walk_id');
     
@@ -976,7 +1004,7 @@ the walk id in the form field:
                             <?php echo $this->form->renderField('id'); ?>
                             <?php $this->form->setValue('walk_id', null, $walk_id); ?>
                             <?php echo $this->form->renderField('walk_id'); ?>
-
+```
 The walk\_id field is read only to prevent the user from changing it.
 And here is one of those instances where a fixed string was typed in
 English rather than a language file key. Left in to illustrate the
