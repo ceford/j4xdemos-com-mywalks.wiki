@@ -8,5 +8,5 @@ The explanation of this code is split into two Tutorials:
 
 It should be possible to take the tutorials in either order.
 
-Follow the links in the **Pages** box to the right/
+Follow the links in the **Pages** box to the right.
 
