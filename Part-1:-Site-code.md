@@ -14,8 +14,8 @@ it may be out of date all too soon. There is a 'Hello World' tutorial in
 preparation by another author so this is something different.
 
 The tutorial text was prepared as an article written with Joomla 4.0
-Alpha 10, converted to MediaWiki format with Pandoc and finally finished
-in a local MediaWiki installation.
+Alpha 10, converted to MediaWiki and then Github Markdown formats with 
+Pandoc. And finally finished here.
 
 ## Component Purpose and Data Schema
 
@@ -26,12 +26,11 @@ times. This was all part of trying to keep fit in old age. So for
 self-teaching purposes I decided to develop a Joomla\! component that
 has two Site views: the list of walks and the details on individual
 walks. To keep it simple I don't want any frills: no site side data
-entry, no scores, hit counters, categories or other Joomla goodies. \[At
-this stage I have no administrator data entry code - sample data has
-been entered directly into the database with phpMyAdmin.\] The component
-needs two database tables: the list of walks and the list of individual
-visits. I decided to name the component com\_mywalks and the tables
-\#\_\_mywalks and \#\_\_mywalks\_dates.
+entry, no scores, hit counters, categories or other Joomla goodies. 
+For test purposes sample data was entered directly into the database 
+with phpMyAdmin. The component needs two database tables: the list of 
+walks and the list of individual visits. I decided to name the component 
+com\_mywalks and the tables \#\_\_mywalks and \#\_\_mywalks\_dates.
 
 All of the code for this tutorial component can be obtained from here:
 \[///mw/files/com\_mywalks.zip com\_mywalks.zip\]. You might find it
