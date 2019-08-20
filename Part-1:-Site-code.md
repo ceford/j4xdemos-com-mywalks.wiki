@@ -170,11 +170,11 @@ code\! Entries are also made in site\_root/libraries/autoload\_psr4.php
 ### The Namespace
 
 Notice the **namespace** tag in the manifest file. The first item should
-be the Company name. I don't have one so I might have used my own name
-or some non-identifying name such as Mydemos. However as this is a
-Joomla tutorial I have left it at Joomla. The namespace is used in the
+be the Company name. I don't have one so I have used J4xdemos. The namespace is used in the
 extension to distinguish its code from code in other extensions that may
-have identical class names. The second item is the type of extension:
+have identical class names. The namespace is used to register a service provider - see below.
+
+The second item is the type of extension:
 Component, Module, Plugin or Template. The third item is the extension
 name without preceding com\_, mod\_, etc., Mywalks in this case.
 
@@ -1022,6 +1022,9 @@ boot the component, either to display its own site views or for use by
 the menu module to create menu items.
 
 #### The services provider file: administrator/components/com\_mywalks/services/provider.php
+
+Pay special notice to the lines starting $container->registerServiceProvider as this iw where
+your code gets registered in a container for use later.
 
 ```php
 <?php
