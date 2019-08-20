@@ -243,50 +243,50 @@ in the source code looks like this:
 
 #### The single walk view - tmpl/mywalk/default.php:
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    defined('_JEXEC') or die;
-    
-    //use Joomla\CMS\HTML\HTMLHelper;
-    use Joomla\CMS\Language\Text;
-    
-    ?&gt;
-    &lt;div class=&quot;page-header&quot;&gt;
-        &lt;h1&gt;&lt;?php echo $this-&gt;item-&gt;title; ?&gt;&lt;/h1&gt;
-    &lt;/div&gt;
-    
-    &lt;p&gt;&lt;?php echo $this-&gt;item-&gt;description; ?&gt;!&lt;/p&gt;
-    
-    &lt;h2&gt;&lt;?php echo Text::_('COM_MYWALKS_WALK_REPORTS'); ?&gt;&lt;/h2&gt;
-    
-    &lt;div class=&quot;table-responsive&quot;&gt;
-      &lt;table class=&quot;table table-striped&quot;&gt;
-      &lt;caption&gt;&lt;?php echo Text::_('COM_MYWALKS_WALK_REPORTS'); ?&gt;&lt;/caption&gt;
-      &lt;thead&gt;
-        &lt;tr&gt;
-            &lt;th scope=&quot;col&quot;&gt;&lt;?php echo Text::_('COM_MYWALKS_WALK_DATE'); ?&gt;&lt;/th&gt;
-            &lt;th scope=&quot;col&quot;&gt;&lt;?php echo Text::_('COM_MYWALKS_WALK_WEATHER'); ?&gt;&lt;/th&gt;
-        &lt;/tr&gt;
-        &lt;/thead&gt;
-        &lt;tbody&gt;
-        &lt;?php foreach ($this-&gt;reports as $id =&gt; $report) : ?&gt;
-        &lt;tr&gt;
-            &lt;td&gt;&lt;?php echo $report-&gt;date; ?&gt;&lt;/td&gt;
-            &lt;td&gt;&lt;?php echo $report-&gt;weather; ?&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;?php endforeach; ?&gt;&lt;?php //endif; ?&gt;
-        &lt;/tbody&gt;
-      &lt;/table&gt;
-    &lt;/div&gt;
-</pre>
+```
+<?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+
+defined('_JEXEC') or die;
+
+//use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+
+?>
+<div class="page-header">
+	<h1><?php echo $this->item->title; ?></h1>
+</div>
+
+<p><?php echo $this->item->description; ?>!</p>
+
+<h2><?php echo Text::_('COM_MYWALKS_WALK_REPORTS'); ?></h2>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+  <caption><?php echo Text::_('COM_MYWALKS_WALK_REPORTS'); ?></caption>
+  <thead>
+    <tr>
+ 		<th scope="col"><?php echo Text::_('COM_MYWALKS_WALK_DATE'); ?></th>
+		<th scope="col"><?php echo Text::_('COM_MYWALKS_WALK_WEATHER'); ?></th>
+	</tr>
+	</thead>
+	<tbody>
+	<?php foreach ($this->reports as $id => $report) : ?>
+	<tr>
+		<td><?php echo $report->date; ?></td>
+		<td><?php echo $report->weather; ?></td>
+	</tr>
+	<?php endforeach; ?><?php //endif; ?>
+	</tbody>
+  </table>
+</div>
+```
 
 For newcomers to Joomla: each php file starts with a DocBlock used in
 automated documentation; in namespaced files the next statement is the
@@ -304,33 +304,32 @@ site\_root/libraries/src/HTML/HTMLHelper.php.
 
 #### The walks list view - tmpl/mywalks/default.php
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    defined('_JEXEC') or die;
-    
-    use Joomla\CMS\HTML\HTMLHelper;
-    use Joomla\CMS\Language\Text;
-    //use Joomla\CMS\Layout\LayoutHelper;
-    
-    HTMLHelper::_('behavior.core');
-    
-    ?&gt;
-    &lt;h1&gt;&lt;?php echo Text::_('COM_MYWALKS_LIST_PAGE_HEADING'); ?&gt;&lt;/h1&gt;
-    &lt;div class=&quot;com-contact-categories categories-list&quot;&gt;
-        &lt;?php
-            echo $this-&gt;loadTemplate('items');
-        ?&gt;
-    &lt;/div&gt;
-</pre>
+```
+<?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+defined('_JEXEC') or die;
+
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+//use Joomla\CMS\Layout\LayoutHelper;
+
+HTMLHelper::_('behavior.core');
+
+?>
+<h1><?php echo Text::_('COM_MYWALKS_LIST_PAGE_HEADING'); ?></h1>
+<div class="com-contact-categories categories-list">
+	<?php
+		echo $this->loadTemplate('items');
+	?>
+</div>
+```
 Note that the use statements are loading additional php files using
 their namespaces. Joomla\\CMS\\HTML\\HTMLHelper adds files used in page
 display, for example the Javascript files needed for table sorting.
@@ -351,55 +350,54 @@ default\_items.php file in the same directory in which it was called.
 Notice the creation of a slug by converting the title to lower case
 alpha-numeric only with spaces replaced by minus signs.
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    defined('_JEXEC') or die;
-    
-    use Joomla\CMS\HTML\HTMLHelper;
-    use Joomla\CMS\Language\Text;
-    use Joomla\CMS\Router\Route;
-    use Joomla\Component\Mywalks\Site\Helper\RouteHelper as MywalksHelperRoute;
-    
-    ?&gt;
-    &lt;div class=&quot;table-responsive&quot;&gt;
-      &lt;table class=&quot;table table-striped&quot;&gt;
-      &lt;caption&gt;&lt;?php echo Text::_('COM_MYWALKS_LIST_TABLE_CAPTION'); ?&gt;&lt;/caption&gt;
-      &lt;thead&gt;
-        &lt;tr&gt;
-            &lt;th scope=&quot;col&quot;&gt;&lt;?php echo Text::_('COM_MYWALKS_LIST_TITLE'); ?&gt;&lt;/th&gt;
-            &lt;th scope=&quot;col&quot;&gt;&lt;?php echo Text::_('COM_MYWALKS_LIST_DESCRIPTION'); ?&gt;&lt;/th&gt;
-            &lt;th scope=&quot;col&quot;&gt;&lt;?php echo Text::_('COM_MYWALKS_LIST_DISTANCE'); ?&gt;&lt;/th&gt;
-            &lt;th scope=&quot;col&quot;&gt;&lt;?php echo Text::_('COM_MYWALKS_LIST_LAST_VISIT'); ?&gt;&lt;/th&gt;
-            &lt;th scope=&quot;col&quot;&gt;&lt;?php echo Text::_('COM_MYWALKS_LIST_NVISITS'); ?&gt;&lt;/th&gt;
-        &lt;/tr&gt;
-        &lt;/thead&gt;
-        &lt;tbody&gt;
-        &lt;?php foreach ($this-&gt;items as $id =&gt; $item) : 
-            $slug = preg_replace('/[^a-z\d]/i', '-', $item-&gt;title);
-            $slug = strtolower(str_replace(' ', '-', $slug));
-        ?&gt;
-        &lt;tr&gt;
-            &lt;td&gt;&lt;a href=&quot;/j4x/&lt;?php echo Route::_(MywalksHelperRoute::getWalkRoute($item-&gt;id, $slug)); ?&gt;&quot;&gt;
-            &lt;?php echo $item-&gt;title; ?&gt;&lt;/a&gt;&lt;/td&gt;
-            &lt;td&gt;&lt;?php echo $item-&gt;description; ?&gt;&lt;/td&gt;
-            &lt;td&gt;&lt;?php echo $item-&gt;distance; ?&gt;&lt;/td&gt;
-            &lt;td&gt;&lt;?php echo $item-&gt;last_visit //$item-&gt;lastvisit; ?&gt;&lt;/td&gt;
-            &lt;td&gt;&lt;?php echo $item-&gt;nvisits; ?&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;?php endforeach; ?&gt;&lt;?php //endif; ?&gt;
-        &lt;/tbody&gt;
-      &lt;/table&gt;
-    &lt;/div&gt;
-</pre>
+```
+<?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+defined('_JEXEC') or die;
+
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
+use J4xdemos\Component\Mywalks\Site\Helper\RouteHelper as MywalksHelperRoute;
+
+?>
+<div class="table-responsive">
+  <table class="table table-striped">
+  <caption><?php echo Text::_('COM_MYWALKS_LIST_TABLE_CAPTION'); ?></caption>
+  <thead>
+    <tr>
+ 		<th scope="col"><?php echo Text::_('COM_MYWALKS_LIST_TITLE'); ?></th>
+		<th scope="col"><?php echo Text::_('COM_MYWALKS_LIST_DESCRIPTION'); ?></th>
+		<th scope="col"><?php echo Text::_('COM_MYWALKS_LIST_DISTANCE'); ?></th>
+		<th scope="col"><?php echo Text::_('COM_MYWALKS_LIST_LAST_VISIT'); ?></th>
+		<th scope="col"><?php echo Text::_('COM_MYWALKS_LIST_NVISITS'); ?></th>
+	</tr>
+	</thead>
+	<tbody>
+	<?php foreach ($this->items as $id => $item) :
+		$slug = preg_replace('/[^a-z\d]/i', '-', $item->title);
+		$slug = strtolower(str_replace(' ', '-', $slug));
+	?>
+	<tr>
+		<td><a href="<?php echo Route::_(MywalksHelperRoute::getWalkRoute($item->id, $slug)); ?>">
+		<?php echo $item->title; ?></a></td>
+		<td><?php echo $item->description; ?></td>
+		<td><?php echo $item->distance; ?></td>
+		<td><?php echo $item->last_visit //$item->lastvisit; ?></td>
+		<td><?php echo $item->nvisits; ?></td>
+	</tr>
+	<?php endforeach; ?><?php //endif; ?>
+	</tbody>
+  </table>
+</div>
+```
 Also notice the static call to Route which is used to create a url for a
 link to an individual walk description. And notice its associated use
 call that tells the loader where to find the required class and
@@ -407,8 +405,8 @@ function. More on routing later.
 
 This is an extract from the getWalkRoute function:
 
-``` 
- public static function getWalkRoute($id, $slug, $language = 0, $layout = null)
+``` php
+    public static function getWalkRoute($id, $slug, $language = 0, $layout = null)
     {
         // Create the link
         $link = 'index.php?option=com_mywalks&amp;view=mywalk&amp;id=' . $id . '&amp;slug=' . $slug;
@@ -436,77 +434,76 @@ in the $this object.
 
 #### The HtmlView.php file for the single walk view
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    namespace Joomla\Component\Mywalks\Site\View\Mywalk;
-    
-    defined('_JEXEC') or die;
-    
-    //use Joomla\CMS\HTML\HTMLHelper;
-    //use Joomla\CMS\Language\Text;
-    use Joomla\CMS\MVC\View\GenericDataException;
-    use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-    
-    /**
-     * HTML Mywalk View class for the Mywalks component
-     *
-     * @since  1.5
-     */
-    class HtmlView extends BaseHtmlView
-    {
-        /**
-         * The item model state
-         *
-         * @var    \Joomla\Registry\Registry
-         * @since  1.6
-         */
-        protected $state;
-    
-        /**
-         * The item object details
-         *
-         * @var    \JObject
-         * @since  1.6
-         */
-        protected $item;
-        protected $reports;
-    
-        /**
-         * Execute and display a template script.
-         *
-         * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
-         *
-         * @return  mixed  A string if successful, otherwise an Error object.
-         */
-        public function display($tpl = null)
-        {
-            $state      = $this-&gt;get('State');
-            $item       = $this-&gt;get('Item');
-            $reports    = $this-&gt;get('Reports');
-    
-            $this-&gt;state       = &amp;$state;
-            $this-&gt;item        = &amp;$item;
-            $this-&gt;reports     = &amp;$reports;
-    
-            // Check for errors.
-            if (count($errors = $this-&gt;get('Errors')))
-            {
-                throw new GenericDataException(implode(&quot;\n&quot;, $errors), 500);
-            }
-    
-            return parent::display($tpl);
-        }
-    }
-</pre>
+```
+<?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+namespace J4xdemos\Component\Mywalks\Site\View\Mywalk;
+
+defined('_JEXEC') or die;
+
+//use Joomla\CMS\HTML\HTMLHelper;
+//use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\GenericDataException;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+
+/**
+ * HTML Mywalk View class for the Mywalks component
+ *
+ * @since  1.5
+ */
+class HtmlView extends BaseHtmlView
+{
+	/**
+	 * The item model state
+	 *
+	 * @var    \Joomla\Registry\Registry
+	 * @since  1.6
+	 */
+	protected $state;
+
+	/**
+	 * The item object details
+	 *
+	 * @var    \JObject
+	 * @since  1.6
+	 */
+	protected $item;
+	protected $reports;
+
+	/**
+	 * Execute and display a template script.
+	 *
+	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
+	 *
+	 * @return  mixed  A string if successful, otherwise an Error object.
+	 */
+	public function display($tpl = null)
+	{
+		$state      = $this->get('State');
+		$item       = $this->get('Item');
+		$reports    = $this->get('Reports');
+
+		$this->state       = &$state;
+		$this->item        = &$item;
+		$this->reports     = &$reports;
+
+		// Check for errors.
+		if (count($errors = $this->get('Errors')))
+		{
+			throw new GenericDataException(implode("\n", $errors), 500);
+		}
+
+		return parent::display($tpl);
+	}
+}
+```
 The display function is very simple. It fetches state, single walk and
 walk report data for that walk from the model. If any of the data
 retrieval steps return an error it throws an exception, usually
@@ -517,104 +514,103 @@ article HtmlView for for an example.
 
 #### The HtmlView file for the list of walks
 
-<pre class="language-markup">
-    &lt;?php
-    /**
-     * @package     Mywalks.Site
-     * @subpackage  com_mywalks
-     *
-     * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
-     * @license     GNU General Public License version 2 or later; see LICENSE.txt
-     */
-    
-    namespace Joomla\Component\Mywalks\Site\View\Mywalks;
-    
-    defined('_JEXEC') or die;
-    
-    use Joomla\CMS\Factory;
-    //use Joomla\CMS\HTML\HTMLHelper;
-    //use Joomla\CMS\Language\Text;
-    use Joomla\CMS\MVC\View\GenericDataException;
-    use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-    //use Joomla\CMS\Router\Route;
-    
-    /**
-     * Walks List View class
-     *
-     * @since  1.6
-     */
-    class HtmlView extends BaseHtmlView
-    {
-        /**
-         * The item model state
-         *
-         * @var    \Joomla\Registry\Registry
-         * @since  1.6.0
-         */
-        protected $state;
-    
-        /**
-         * The item details
-         *
-         * @var    \JObject
-         * @since  1.6.0
-         */
-        protected $items;
-    
-        /**
-         * The pagination object
-         *
-         * @var    \JPagination
-         * @since  1.6.0
-         */
-        protected $pagination;
-    
-        /**
-         * The page parameters
-         *
-         * @var    \Joomla\Registry\Registry|null
-         * @since  4.0.0
-         */
-        protected $params = null;
-    
-        /**
-         * Method to display the view.
-         *
-         * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
-         *
-         * @return  mixed  \Exception on failure, void on success.
-         *
-         * @since   1.6
-         */
-        public function display($tpl = null)
-        {
-            $app    = Factory::getApplication();
-            $params = $app-&gt;getParams();
-    
-            // Get some data from the models
-            $state      = $this-&gt;get('State');
-            $items      = $this-&gt;get('Items');
-            $pagination = $this-&gt;get('Pagination');
-    
-            // Flag indicates to not add limitstart=0 to URL
-            $pagination-&gt;hideEmptyLimitstart = true;
-    
-            // Check for errors.
-            if (count($errors = $this-&gt;get('Errors')))
-            {
-                throw new GenericDataException(implode(&quot;\n&quot;, $errors), 500);
-            }
-    
-            $this-&gt;state      = &amp;$state;
-            $this-&gt;items      = &amp;$items;
-            $this-&gt;params     = &amp;$params;
-            $this-&gt;pagination = &amp;$pagination;
-    
-            return parent::display($tpl);
-        }
-    }
-</pre>
+```
+<?php
+/**
+ * @package     Mywalks.Site
+ * @subpackage  com_mywalks
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
+namespace J4xdemos\Component\Mywalks\Site\View\Mywalks;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Factory;
+//use Joomla\CMS\HTML\HTMLHelper;
+//use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\GenericDataException;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+//use Joomla\CMS\Router\Route;
+
+/**
+ * Walks List View class
+ *
+ * @since  1.6
+ */
+class HtmlView extends BaseHtmlView
+{
+	/**
+	 * The item model state
+	 *
+	 * @var    \Joomla\Registry\Registry
+	 * @since  1.6.0
+	 */
+	protected $state;
+
+	/**
+	 * The item details
+	 *
+	 * @var    \JObject
+	 * @since  1.6.0
+	 */
+	protected $items;
+
+	/**
+	 * The pagination object
+	 *
+	 * @var    \JPagination
+	 * @since  1.6.0
+	 */
+	protected $pagination;
+
+	/**
+	 * The page parameters
+	 *
+	 * @var    \Joomla\Registry\Registry|null
+	 * @since  4.0.0
+	 */
+	protected $params = null;
+
+	/**
+	 * Method to display the view.
+	 *
+	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
+	 *
+	 * @return  mixed  \Exception on failure, void on success.
+	 *
+	 * @since   1.6
+	 */
+	public function display($tpl = null)
+	{
+		$app    = Factory::getApplication();
+		$params = $app->getParams();
+
+		// Get some data from the models
+		$state      = $this->get('State');
+		$items      = $this->get('Items');
+		$pagination = $this->get('Pagination');
+
+		// Flag indicates to not add limitstart=0 to URL
+		$pagination->hideEmptyLimitstart = true;
+
+		// Check for errors.
+		if (count($errors = $this->get('Errors')))
+		{
+			throw new GenericDataException(implode("\n", $errors), 500);
+		}
+
+		$this->state      = &$state;
+		$this->items      = &$items;
+		$this->params     = &$params;
+		$this->pagination = &$pagination;
+
+		return parent::display($tpl);
+	}
+}
+```
 Ready for the models?
 
 ### Getting the data - The Model files
