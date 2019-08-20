@@ -975,7 +975,7 @@ invalid.
 
 #### DisplayController
 
-```
+```php
 <?php
 /**
  * @package     Mywalks.Site
@@ -1023,7 +1023,7 @@ the menu module to create menu items.
 
 #### The services provider file: administrator/components/com\_mywalks/services/provider.php
 
-```
+```php
 <?php
 /**
  * @package     Mywalks.Administrator
@@ -1091,7 +1091,7 @@ return new class implements ServiceProviderInterface
 ```
 #### The component boot file: administrator/components/com\_mywalks/Extension/MywalksComponent.php
 
-```
+```php
 <?php
 /**
  * @package     Joomla.Administrator
@@ -1180,7 +1180,7 @@ consisting of two files: Router.php and MywalksNomenuRules.php.
 
 #### The Router File: component/com\_mywalks/Service/Router.php
 
-```
+```php
 <?php
 /**
  * @package     Mywalks.Site
