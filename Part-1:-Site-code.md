@@ -48,7 +48,7 @@ a bug in Joomla or the Tutorial code? The uninstall script is working -
 the tables successfully disappear.
 
 The sql files in the working example zip file include the sample data.
-
+```sql
     CREATE TABLE `#__mywalks` (
     `id` int(11) NOT NULL,
     `title` varchar(64) NOT NULL,
@@ -64,16 +64,16 @@ The sql files in the working example zip file include the sample data.
     `alt` varchar(64) DEFAULT NULL,
     `state` TINYINT NOT NULL DEFAULT '1'; 
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
+```
 ### The mywalks\_dates table
-
+```sql
     CREATE TABLE `#__mywalk_dates` (
     `id` int(11) NOT NULL,
     `walk_id` int(11) NOT NULL,
     `date` date NOT NULL,
     `weather` varchar(256) DEFAULT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
+```
 If this were a real component it would be obvious that the schema design
 has a long way to go\! Look at the WalkHighlands site to see how far.
 However, it is enough for tutorial purposes.
@@ -97,71 +97,75 @@ code\! Entries are also made in site\_root/libraries/autoload\_psr4.php
 
 ### The manifest file
 
-<pre class="language-markup">
-    &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-    &lt;extension type=&quot;component&quot; version=&quot;4.0&quot; method=&quot;upgrade&quot; client=&quot;site&quot;&gt;
-        &lt;name&gt;Mywalks&lt;/name&gt;
-        &lt;!-- The following elements are optional and free of formatting conttraints --&gt;
-        &lt;creationDate&gt;August 2019&lt;/creationDate&gt;
-        &lt;author&gt;Clifford E Ford&lt;/author&gt;
-        &lt;authorEmail&gt;&lt;/authorEmail&gt;
-        &lt;authorUrl&gt;http://www.fford.me.uk/&lt;/authorUrl&gt;
-        &lt;copyright&gt;Copyright (C) 2019 Clifford E Ford, All rights reserved.&lt;/copyright&gt;
-        &lt;license&gt;GNU/GPL Version 2 or later - http://www.gnu.org/licenses/gpl-2.0.html&lt;/license&gt;
-        &lt;!--  The version string is recorded in the components table --&gt;
-        &lt;version&gt;0.1.1&lt;/version&gt;
-        &lt;!-- The description is optional and defaults to the name --&gt;
-        &lt;description&gt;Mywalks Component&lt;/description&gt;
-        &lt;namespace&gt;Joomla\Component\Mywalks&lt;/namespace&gt;
-    
-        &lt;install&gt; &lt;!-- Runs on install --&gt;
-            &lt;sql&gt;
-                &lt;file driver=&quot;mysql&quot; charset=&quot;utf8&quot;&gt;sql/install.mysql.utf8.sql&lt;/file&gt;
-            &lt;/sql&gt;
-        &lt;/install&gt;
-        &lt;uninstall&gt; &lt;!-- Runs on uninstall --&gt;
-            &lt;sql&gt;
-                &lt;file driver=&quot;mysql&quot; charset=&quot;utf8&quot;&gt;sql/uninstall.mysql.utf8.sql&lt;/file&gt;
-            &lt;/sql&gt;
-        &lt;/uninstall&gt;
-    
-        &lt;!-- Site Main File Copy Section --&gt;
-        &lt;!-- Note the folder attribute: This attribute describes the folder
-            to copy FROM in the package to install therefore files copied
-            in this section are copied from /site/ in the package --&gt;
-    
-        &lt;files folder=&quot;site&quot;&gt;
-            &lt;folder&gt;Controller&lt;/folder&gt;
-            &lt;folder&gt;Dispatcher&lt;/folder&gt;
-            &lt;folder&gt;forms&lt;/folder&gt;
-            &lt;folder&gt;Helper&lt;/folder&gt;
-            &lt;folder&gt;helpers&lt;/folder&gt;
-            &lt;folder&gt;Model&lt;/folder&gt;
-            &lt;folder&gt;Service&lt;/folder&gt;
-            &lt;folder&gt;tmpl&lt;/folder&gt;
-            &lt;folder&gt;View&lt;/folder&gt;
-        &lt;/files&gt;
-        
-        &lt;languages folder=&quot;site&quot;&gt;
-            &lt;language tag=&quot;en-GB&quot;&gt;language/en-GB/en-GB.com_mywalks.ini&lt;/language&gt;
-        &lt;/languages&gt;
-        
-        &lt;administration&gt;
-            &lt;files folder=&quot;admin&quot;&gt;
-                &lt;file&gt;access.xml&lt;/file&gt;
-                &lt;file&gt;config.xml&lt;/file&gt;
-                &lt;folder&gt;Extension&lt;/folder&gt;
-                &lt;folder&gt;services&lt;/folder&gt;
-                &lt;folder&gt;sql&lt;/folder&gt;
-            &lt;/files&gt;
-            &lt;languages folder=&quot;admin&quot;&gt;
-                &lt;language tag=&quot;en-GB&quot;&gt;language/en-GB/en-GB.com_mywalks.ini&lt;/language&gt;
-                &lt;language tag=&quot;en-GB&quot;&gt;language/en-GB/en-GB.com_mywalks.sys.ini&lt;/language&gt;
-            &lt;/languages&gt;
-            &lt;menu img=&quot;class:default&quot; link=&quot;option=com_mywalks&quot;&gt;Mywalks&lt;/menu&gt;
-        &lt;/administration&gt;
-    &lt;/extension&gt;
-</pre>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" version="4.0" method="upgrade" client="site">
+	<name>Mywalks</name>
+	<!-- The following elements are optional and free of formatting conttraints -->
+	<creationDate>August 2019</creationDate>
+	<author>Clifford E Ford</author>
+	<authorEmail>cliff@ford.myzen.co.uk</authorEmail>
+	<authorUrl>http://www.fford.me.uk/</authorUrl>
+	<copyright>Copyright (C) 2019 Clifford E Ford, All rights reserved.</copyright>
+	<license>GNU/GPL Version 2 or later - http://www.gnu.org/licenses/gpl-2.0.html</license>
+	<!--  The version string is recorded in the components table -->
+	<version>0.1.2</version>
+	<!-- The description is optional and defaults to the name -->
+	<description>Mywalks Component</description>
+	<namespace>J4xdemos\Component\Mywalks</namespace>
+
+	<install> <!-- Runs on install -->
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall> <!-- Runs on uninstall -->
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+
+	<!-- Site Main File Copy Section -->
+	<!-- Note the folder attribute: This attribute describes the folder
+		to copy FROM in the package to install therefore files copied
+		in this section are copied from /site/ in the package -->
+
+	<files folder="site">
+		<folder>Controller</folder>
+		<folder>Helper</folder>
+		<folder>Model</folder>
+		<folder>Service</folder>
+		<folder>tmpl</folder>
+		<folder>View</folder>
+	</files>
+	
+	<languages folder="site">
+		<language tag="en-GB">language/en-GB/en-GB.com_mywalks.ini</language>
+	</languages>
+	
+	<administration>
+		<files folder="admin">
+			<file>access.xml</file>
+			<file>config.xml</file>
+			<folder>Controller</folder>
+			<folder>Extension</folder>
+			<folder>forms</folder>
+			<folder>Model</folder>
+			<folder>Service</folder>
+			<folder>services</folder>
+			<folder>sql</folder>
+			<folder>Table</folder>
+			<folder>tmpl</folder>
+			<folder>View</folder>
+		</files>
+		<languages folder="admin">
+			<language tag="en-GB">language/en-GB/en-GB.com_mywalks.ini</language>
+			<language tag="en-GB">language/en-GB/en-GB.com_mywalks.sys.ini</language>
+		</languages>
+		<menu img="class:default" link="option=com_mywalks">Mywalks</menu>
+	</administration>
+</extension>
+```
 
 ### The Namespace
 
