@@ -47,6 +47,8 @@ for this tutorial, run the following scripts manually **first**. Is this
 a bug in Joomla or the Tutorial code? The uninstall script is working -
 the tables successfully disappear.
 
+The sql files in the working example zip file include the sample data.
+
     CREATE TABLE `#__mywalks` (
     `id` int(11) NOT NULL,
     `title` varchar(64) NOT NULL,
