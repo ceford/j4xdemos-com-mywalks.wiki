@@ -97,6 +97,7 @@ code\! Entries are also made in site\_root/libraries/autoload\_psr4.php
 
 ### The manifest file
 
+<pre class="language-markup">
     &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
     &lt;extension type=&quot;component&quot; version=&quot;4.0&quot; method=&quot;upgrade&quot; client=&quot;site&quot;&gt;
         &lt;name&gt;Mywalks&lt;/name&gt;
@@ -160,6 +161,7 @@ code\! Entries are also made in site\_root/libraries/autoload\_psr4.php
             &lt;menu img=&quot;class:default&quot; link=&quot;option=com_mywalks&quot;&gt;Mywalks&lt;/menu&gt;
         &lt;/administration&gt;
     &lt;/extension&gt;
+</pre>
 
 ### The Namespace
 
@@ -237,6 +239,7 @@ in the source code looks like this:
 
 #### The single walk view - tmpl/mywalk/default.php:
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -279,6 +282,7 @@ in the source code looks like this:
         &lt;/tbody&gt;
       &lt;/table&gt;
     &lt;/div&gt;
+</pre>
 
 For newcomers to Joomla: each php file starts with a DocBlock used in
 automated documentation; in namespaced files the next statement is the
@@ -296,6 +300,7 @@ site\_root/libraries/src/HTML/HTMLHelper.php.
 
 #### The walks list view - tmpl/mywalks/default.php
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -320,6 +325,7 @@ site\_root/libraries/src/HTML/HTMLHelper.php.
             echo $this-&gt;loadTemplate('items');
         ?&gt;
     &lt;/div&gt;
+</pre>
 
 Note that the use statements are loading additional php files using
 their namespaces. Joomla\\CMS\\HTML\\HTMLHelper adds files used in page
@@ -341,6 +347,7 @@ default\_items.php file in the same directory in which it was called.
 Notice the creation of a slug by converting the title to lower case
 alpha-numeric only with spaces replaced by minus signs.
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -387,6 +394,7 @@ alpha-numeric only with spaces replaced by minus signs.
         &lt;/tbody&gt;
       &lt;/table&gt;
     &lt;/div&gt;
+</pre>
 
 Also notice the static call to Route which is used to create a url for a
 link to an individual walk description. And notice its associated use
@@ -424,6 +432,7 @@ in the $this object.
 
 #### The HtmlView.php file for the single walk view
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -492,6 +501,7 @@ in the $this object.
             return parent::display($tpl);
         }
     }
+</pre>
 
 The display function is very simple. It fetches state, single walk and
 walk report data for that walk from the model. If any of the data
@@ -503,6 +513,7 @@ article HtmlView for for an example.
 
 #### The HtmlView file for the list of walks
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -598,6 +609,7 @@ article HtmlView for for an example.
             return parent::display($tpl);
         }
     }
+</pre>
 
 Ready for the models?
 
@@ -611,6 +623,7 @@ tutorial.
 
 #### Model file: MywalkModel
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -758,9 +771,11 @@ tutorial.
             return $data;
         }
     }
+</pre>
 
 #### Model file: MywalksModel
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -938,6 +953,7 @@ tutorial.
             return $this-&gt;getState('list.start');
         }
     }
+</pre>
 
 ## Control Flow
 
@@ -960,6 +976,7 @@ invalid.
 
 #### DisplayController
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -997,6 +1014,7 @@ invalid.
             return parent::display();
         }
     }
+</pre>
 
 ### Essential Administrator Files
 
@@ -1007,6 +1025,7 @@ the menu module to create menu items.
 
 #### The services provider file: administrator/components/com\_mywalks/services/provider.php
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Administrator
@@ -1071,9 +1090,11 @@ the menu module to create menu items.
             );
         }
     };
+</pre>
 
 #### The component boot file: administrator/components/com\_mywalks/Extension/MywalksComponent.php
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Joomla.Administrator
@@ -1125,6 +1146,7 @@ the menu module to create menu items.
             //$this-&gt;getRegistry()-&gt;register('mywalksadministrator', new AdministratorService);
         }
     }
+</pre>
 
 For the moment the call to register the Administrator Service is
 commented out. That results in a run-time error when invoking the
@@ -1135,7 +1157,7 @@ back to in Part 2.
 
 At this stage the com\_mywalks component works. One menu item is needed
 to link to the list of walks. There is snag: in the list of walks the
-links to individual walks loke like this:
+links to individual walks like like this:
 
     /site-root/my-walks.html?view=mywalk&amp;id=1
 
@@ -1162,6 +1184,7 @@ consisting of two files: Router.php and MywalksNomenuRules.php.
 
 #### The Router File: component/com\_mywalks/Services/Router.php
 
+<pre class="language-markup">
     &lt;?php
     /**
      * @package     Mywalks.Site
@@ -1246,12 +1269,15 @@ consisting of two files: Router.php and MywalksNomenuRules.php.
             $this-&gt;attachRule(new NomenuRules($this));
         }
     }
+</pre>
 
 Notice the lines that define and use custom rules:
 
+<pre class="language-markup">
     use Joomla\Component\Mywalks\Site\Service\MywalksNomenuRules as NomenuRules;
     ...
             $this-&gt;attachRule(new NomenuRules($this));
+</pre>
 
 The rules include a *build* function to create the links to individual
 walks, and a *parse* function to translate an incoming SEF url to an
@@ -1260,6 +1286,7 @@ menu item as it is take care of by the MenuRules rules.
 
 #### The Router Rules file: components/my\_walks/Service/MywalksNomenuRules.php
 
+<pre class="language-markup">
     &lt;?php
     /**
      * Joomla! Content Management System
@@ -1372,6 +1399,7 @@ menu item as it is take care of by the MenuRules rules.
             unset($query['slug']);
         }
     }
+</pre>
 
 When there is a menu item for a mywalks list page the MywalksNomenuRules
 build function will be called for every internal link in a page: in
