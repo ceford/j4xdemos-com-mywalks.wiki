@@ -33,9 +33,9 @@ walks and the list of individual visits. I decided to name the component
 com\_mywalks and the tables \#\_\_mywalks and \#\_\_mywalks\_dates.
 
 All of the code for this tutorial component can be obtained from here:
-\[///mw/files/com\_mywalks.zip com\_mywalks.zip\]. You might find it
-helpful to install the component or unpack it without installation and
-look at the working files.
+* https://github.com/ceford/j4xdemos-com-mywalks/blob/master/com_mywalks.zip
+You might find it helpful to install the component or unpack it without 
+installation and look at the working files.
 
 ### The mywalks table
 
