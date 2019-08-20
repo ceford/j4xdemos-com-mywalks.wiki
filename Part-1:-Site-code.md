@@ -243,7 +243,7 @@ in the source code looks like this:
 
 #### The single walk view - tmpl/mywalk/default.php:
 
-```
+```php
 <?php
 /**
  * @package     Mywalks.Site
