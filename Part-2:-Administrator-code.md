@@ -115,7 +115,7 @@ To explain fragments of the file piece by piece
 #### The namespace and use statements
 
 ```php
-    namespace Joomla\Component\Mywalks\Administrator\View\Mywalks;
+    namespace J4xdemos\Component\Mywalks\Administrator\View\Mywalks;
     
     defined('_JEXEC') or die;
     
@@ -591,7 +591,7 @@ Note: this is the controller file with th doc blocks removed. Put them
 in or leave them in on any component you create.
 
 ```php
-    namespace Joomla\Component\Mywalks\Administrator\Controller;
+    namespace J4xdemos\Component\Mywalks\Administrator\Controller;
     
     defined('_JEXEC') or die;
     
@@ -894,7 +894,7 @@ file does that the Table file does not.
 ### The Table file - Table/MywalksTable.php
 
 ```php
-    namespace Joomla\Component\Mywalks\Administrator\Table;
+    namespace J4xdemos\Component\Mywalks\Administrator\Table;
     
     defined('JPATH_PLATFORM') or die;
     
@@ -912,7 +912,7 @@ file does that the Table file does not.
 ### The Controller file - Controller/MywalkController
 
 ```php
-    namespace Joomla\Component\Mywalks\Administrator\Controller;
+    namespace J4xdemos\Component\Mywalks\Administrator\Controller;
     
     defined('_JEXEC') or die;
     
