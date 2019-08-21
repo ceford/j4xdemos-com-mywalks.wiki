@@ -99,7 +99,7 @@ linking issues to be covered later.
 
 ## The Walks List
 
-This is a screen shot of the working Walks list:
+This is a screen shot of the working Administrator's Walks list:
 ![The Administrator Walks List](https://github.com/ceford/j4xdemos-com-mywalks/blob/master/resources/mywalks-admin-walks-list.jpg)
 
 The code to generate this list is explained here in reverse alphabet
@@ -614,11 +614,14 @@ That is it\! This view should now display by selecting the Menu item.
 
 ## The Walk Edit Form
 
-In the list of walks the walk Title was made a link to Edit form. The
+In the list of walks the walk Title was made a link to the Edit form. The
 link says index.php?option=com\_mywalks\&task=mywalk.edit\&id=1. A
 similar set of files are involved to those needed for the list of walks,
 except that all of the filenames are singular and this time a Table file
 is required.
+
+This is a screenshot of the working Administrator's Walk edit form:
+![The Administrator Walk Edit Form](https://github.com/ceford/j4xdemos-com-mywalks/blob/master/resources/mywalks-admin-walk-edit-details.jpg)
 
 \=== The View file - View/Mywalk/HtmlView
 
