@@ -100,8 +100,7 @@ linking issues to be covered later.
 ## The Walks List
 
 This is a screen shot of the working Walks list:
-
-ToDo - insert screenshot
+![The Administrator Walks List](https://github.com/ceford/j4xdemos-com-mywalks/blob/master/resources/mywalks-admin-walks-list.jpg)
 
 The code to generate this list is explained here in reverse alphabet
 order: View, tmpl, Model and Controller. A Table is not required as the
