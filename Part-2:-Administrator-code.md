@@ -623,7 +623,7 @@ is required.
 This is a screenshot of the working Administrator's Walk edit form:
 ![The Administrator Walk Edit Form](https://github.com/ceford/j4xdemos-com-mywalks/blob/master/resources/mywalks-admin-walk-edit-details.jpg)
 
-\=== The View file - View/Mywalk/HtmlView
+### The View file - View/Mywalk/HtmlView
 
 This file is very similar to the View/Mywalks/Html file so there is
 nothing to be gained by showing it in full. It loads a different title
