@@ -1408,7 +1408,9 @@ error messages.
 
 That is it - a working component, but only working on the site side\!
 
-Todo:
+![The Site Walks List:](https://github.com/ceford/j4xdemos-com-mywalks/blob/master/resources/mywalks-site-walks-list.jpg)
+
+## Todo:
 
   - Add code to sort the walks list on a selected column.
   - Add code for for walks list pagination.
