@@ -1,5 +1,8 @@
 ## J4 Component Tutorial: Mywalks Part 2 - The Admin Code
 
+There is an updated version of this tutorial on the Joomla docs site: 
+[Joomla Docs Tutorial: Part 2](https://docs.joomla.org/Part_2:_The_Administrator_code)
+
 It should be possible to read through Part 2 of the Mywalks tutorial
 without first reading Part 1. Take them in either order. This part is
 about the Admin code. There will be some repeat of points common to
