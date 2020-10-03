@@ -1,5 +1,8 @@
 ## J4 Component Tutorial: Mywalks Part 1 - The Site Code
 
+There is an updated version of this tutorial on the Joomla docs site: 
+[Joomla Docs Tutorial: Part 1](https://docs.joomla.org/Part_1:_The_Site_code)
+
 ## Background
 
 As an experienced Joomla\! 3.x developer I needed to learn about
